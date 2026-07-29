@@ -13,10 +13,11 @@
     "test:unit": "node --experimental-strip-types tests/sources.test.ts"
   },
   "dependencies": {
+    "@starsift/contract": "*",
+    "@vercel/analytics": "^2.0.1",
     "next": "^16.2.9",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "@starsift/contract": "*"
+    "react-dom": "^19.2.7"
   },
   "optionalDependencies": {
     "@anthropic-ai/sdk": "^0.27.3"
