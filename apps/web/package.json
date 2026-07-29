@@ -1,0 +1,31 @@
+{
+  "name": "@starsift/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gathers every sign's horoscope for a date, clusters them by resemblance, and lets you pick your day by vibe instead of by birthday.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:unit": "node --experimental-strip-types tests/sources.test.ts"
+  },
+  "dependencies": {
+    "next": "^16.2.9",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "@starsift/contract": "*"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^0.27.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "@types/node": "^20.14.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.4.5"
+  }
+}

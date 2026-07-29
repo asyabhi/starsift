@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+dist/
+web-build/
+*.tsbuildinfo
+
+# expo
+.expo/
+expo-env.d.ts
+/apps/mobile/ios
+/apps/mobile/android
+
+# env — never commit secrets (ANTHROPIC_API_KEY lives here)
+.env
+.env.local
+.env*.local
+
+# native signing material
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# test output
+/test-results
+/playwright-report
+/playwright/.cache
+
+# logs & os
+*.log
+npm-debug.*
+.DS_Store

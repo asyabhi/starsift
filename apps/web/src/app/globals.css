@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+/* ---- Design tokens: an 18th-century celestial atlas, not neon-on-black ---- */
+:root {
+  --ink: #0c1030;
+  --ink-2: #141a44;
+  --ink-3: #1d2455;
+  --bone: #f3ecdc;
+  --bone-dim: rgba(243, 236, 220, 0.66);
+  --bone-faint: rgba(243, 236, 220, 0.38);
+  --brass: #d6ab5a;
+  --brass-soft: rgba(214, 171, 90, 0.5);
+  --rose: #e3a0a0;
+  --line: rgba(243, 236, 220, 0.14);
+  --radius: 14px;
+
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--body);
+  color: var(--bone);
+  background:
+    radial-gradient(1200px 700px at 70% -10%, rgba(214, 171, 90, 0.1), transparent 60%),
+    radial-gradient(900px 600px at 10% 110%, rgba(227, 160, 160, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--ink) 0%, #090c26 100%);
+  background-attachment: fixed;
+}
+
+/* ---- Layout shell ---- */
+.shell {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  z-index: 1;
+}
+
+/* ---- Hero ---- */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 0 0 18px;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--brass);
+}
+
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--bone-dim);
+  max-width: 52ch;
+  margin: 0 0 36px;
+}
+
+/* ---- Date panel ---- */
+.datebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+}
+
+.field input {
+  font-family: var(--body);
+  font-size: 16px;
+  color: var(--bone);
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color-scheme: dark;
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.btn {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--brass);
+  border: none;
+  border-radius: 10px;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(214, 171, 90, 0.25);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--bone);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--brass-soft);
+  box-shadow: none;
+}
+
+/* ---- Result header ---- */
+.result-head {
+  margin: 8px 0 28px;
+}
+
+.result-head h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 38px);
+  margin: 0 0 8px;
+}
+
+.result-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--bone-faint);
+}
+
+/* ---- Constellation grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(180deg, var(--ink-2), var(--ink-3));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brass-soft);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+.card .headline {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.card .tagline {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--bone-dim);
+  margin: 0;
+}
+
+.card .counts {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--bone-faint);
+  margin-top: auto;
+}
+
+/* The constellation SVG sits at the top of each card */
+.constellation {
+  width: 100%;
+  height: 96px;
+  display: block;
+}
+
+.constellation .link {
+  stroke: var(--brass-soft);
+  stroke-width: 1;
+  fill: none;
+  transition: stroke 0.18s ease;
+}
+
+.card:hover .constellation .link {
+  stroke: var(--brass);
+}
+
+.constellation .star {
+  fill: var(--bone);
+}
+
+.constellation .star.lead {
+  fill: var(--brass);
+}
+
+/* ---- Reading view ---- */
+.reading {
+  background: linear-gradient(180deg, var(--ink-2), var(--ink-3));
+  border: 1px solid var(--brass-soft);
+  border-radius: var(--radius);
+  padding: 36px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.reading .kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin: 0 0 14px;
+}
+
+.reading h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.05;
+  margin: 0 0 20px;
+}
+
+.reading .body {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--bone);
+  margin: 0 0 28px;
+  max-width: 60ch;
+}
+
+.curtain {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-bottom: 28px;
+}
+
+.curtain h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone-faint);
+  margin: 0 0 12px;
+}
+
+.curtain p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--bone-dim);
+  margin: 0 0 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  color: var(--bone-dim);
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---- States ---- */
+.notice {
+  font-size: 14px;
+  color: var(--rose);
+  margin-top: 16px;
+}
+
+.loading {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--brass);
+  margin-top: 28px;
+}
+
+.loading::after {
+  content: '';
+  animation: dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
+.foot {
+  margin-top: 56px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--bone-faint);
+  max-width: 60ch;
+}
+
+/* ---- Ambient stars (signature backdrop) ---- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sky .twinkle {
+  fill: var(--bone);
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky .twinkle { animation: none; opacity: 0.4; }
+  .loading::after { animation: none; content: '...'; }
+  .card, .btn { transition: none; }
+}
+
+@media (max-width: 560px) {
+  .shell { padding: 40px 18px 72px; }
+  .reading { padding: 26px; }
+}
