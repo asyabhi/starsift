@@ -12,7 +12,8 @@
     "build:web": "npm run build -w @starsift/web",
     "start:mobile": "npm run start -w starsift-mobile",
     "typecheck": "npm run typecheck -w @starsift/contract --if-present && npm run typecheck -w @starsift/web && npm run typecheck -w starsift-mobile",
-    "verify": "npm run typecheck && npm run test:unit -w @starsift/web && npm run build:web"
+    "verify": "npm run typecheck && npm run test:unit -w @starsift/web && npm run build:web",
+    "smoke": "node scripts/smoke.mjs"
   },
   "engines": {
     "node": ">=20.19.4"

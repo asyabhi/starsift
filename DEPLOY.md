@@ -33,13 +33,20 @@ account ($99/yr) and/or **Google Play Developer** account ($25 one-time).
 
 ## Part 1 — Deploy the backend to Vercel
 
-### 1.1 Verify it's ready
+### 1.1 Install, then verify
 
 ```bash
-npm run verify      # typecheck + unit tests + production build
+cd starsift        # the repo ROOT — the folder containing apps/ and packages/
+npm install        # required first; installs all 3 workspaces together
+npm run verify     # typecheck + unit tests + production build
 ```
 
-All three must pass before you deploy.
+Run `npm install` at the **root**, not inside `apps/web`. This is an npm
+workspace: one root install wires up all three packages and the
+`@starsift/contract` symlink they share. Skipping it gives you
+`'tsc' is not recognized` — the toolchain lives in `node_modules`.
+
+All three checks must pass before you deploy.
 
 ### 1.2 Push to GitHub
 
@@ -78,16 +85,30 @@ With no variables set at all it still deploys and runs — fully offline mode.
 
 ### 1.5 Deploy and test
 
-Click **Deploy**. When it finishes, test the API directly:
+Click **Deploy**. When it finishes, run the smoke test against the live URL:
+
+```bash
+npm run smoke -- https://your-app.vercel.app
+```
+
+It checks the web UI, both API endpoints (theme mode and your-sign mode), and
+input validation. Expect `6 passed, 0 failed`. It exits non-zero on failure, so
+you can also run it in CI or after every deploy.
+
+If you'd rather poke it by hand:
 
 ```bash
 curl -X POST https://your-app.vercel.app/api/horoscopes \
   -H 'Content-Type: application/json' \
-  -d '{"date":"2026-07-26"}'
+  -d '{"date":"2026-07-29"}'
 ```
 
-You should get JSON with `categories` and `entries`. Also open the URL in a
-browser — the web UI should work end to end.
+On Windows PowerShell use `curl.exe` (plain `curl` is an alias for
+`Invoke-WebRequest` and won't accept these flags).
+
+A healthy response has `categories`, `entries`, and a `method` of `llm`,
+`vector`, or `heuristic`. `heuristic` just means no `ANTHROPIC_API_KEY` is set —
+the offline fallback, not a failure.
 
 **Prefer the CLI?**
 
@@ -200,6 +221,10 @@ from `eas build --profile preview` without any store.
 
 | Symptom | Cause / fix |
 |---------|-------------|
+| `'tsc' is not recognized` / `command not found` | `npm install` hasn't been run at the repo root. Run it there, not in `apps/web`. |
+| `npm error Missing script: "verify"` | You're inside `apps/web` or `apps/mobile`. `cd` to the root (the folder with `apps/` and `packages/`). |
+| Windows: symlink errors installing `@starsift/contract` | Enable Developer Mode (Settings → System → For developers) or run the terminal as Administrator, delete `node_modules`, reinstall. |
+| Windows: `ENOENT` or path-too-long during install | Move the project to a shorter path, e.g. `C:\dev\starsift`. |
 | Vercel build fails: module not found `@starsift/contract` | Root Directory isn't set to `apps/web`. Fix in Project Settings. |
 | Vercel build fails on Node version | Set Node 20.x or 22.x in Project Settings → General. |
 | App builds but all requests fail | Wrong `EXPO_PUBLIC_API_BASE_URL` in `eas.json`, or you edited it *after* building. Rebuild. |
